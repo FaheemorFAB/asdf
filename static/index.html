@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost & Found - College System</title>
+    <meta
+      name="description"
+      content="AI-powered lost and found system for college campuses"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>"
+    />
+  </head>
+  <body data-theme="light">
+    <div class="background-animation"></div>
+    <canvas id="confettiCanvas"></canvas>
+    <header class="header">
+      <nav class="nav-container">
+        <div class="nav-brand">
+          <div class="logo">
+            <i class="fas fa-search-location"></i>
+          </div>
+          <h1>Lost & Found</h1>
+        </div>
+        <ul class="nav-menu">
+          <li>
+            <button id="homeBtn" class="nav-btn active">
+              <i class="fas fa-home"></i> Home
+            </button>
+          </li>
+          <li>
+            <button id="reportBtn" class="nav-btn">
+              <i class="fas fa-plus-circle"></i> Report
+            </button>
+          </li>
+          <li>
+            <button id="contactBtn" class="nav-btn">
+              <i class="fas fa-envelope"></i> Contact
+            </button>
+          </li>
+          <li id="authNav" class="auth-section">
+            <button id="loginBtn" class="nav-btn">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button id="signupBtn" class="nav-btn">
+              <i class="fas fa-user-plus"></i> Signup
+            </button>
+            <button id="logoutBtn" class="nav-btn" style="display: none">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </li>
+          <li>
+            <button id="darkModeToggle" class="nav-btn">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+        <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+      </nav>
+    </header>
+    <main>
+      <section id="homeSection" class="section active">
+        <div class="hero">
+          <div class="hero-content">
+            <h2>
+              Lost Something?<br /><span class="gradient-text"
+                >We'll Help You Find It</span
+              >
+            </h2>
+            <p>AI-powered item matching system for college campuses</p>
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-number" id="foundCount">0</span>
+                <span class="stat-label">Items Found</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="reunitedCount">0</span>
+                <span class="stat-label">Reunited</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="activeCount">0</span>
+                <span class="stat-label">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="filters-container">
+          <div class="filters">
+            <div class="filter-group">
+              <label><i class="fas fa-filter"></i> Filter Items</label>
+              <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="found">Found Items</option>
+                <option value="lost">Lost Items</option>
+                <option value="claimed">Claimed</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label><i class="fas fa-tag"></i> Category</label>
+              <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="accessories">Accessories</option>
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents</option>
+                <option value="clothing">Clothing</option>
+                <option value="books">Books</option>
+              </select>
+            </div>
+            <button id="filterBtn" class="btn-primary">
+              <i class="fas fa-search"></i> Apply Filters
+            </button>
+            <button id="refreshBtn" class="btn-secondary">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+        </div>
+        <div class="items-grid-container">
+          <h3>Recent Items</h3>
+          <div id="itemsList" class="items-grid"></div>
+        </div>
+      </section>
+      <section id="reportSection" class="section">
+        <div class="form-hero">
+          <h2><i class="fas fa-file-alt"></i> Report Item</h2>
+          <p>Help reunite lost items with their owners</p>
+        </div>
+        <form id="reportForm" class="modern-form">
+          <div class="form-grid">
+            <div class="input-group">
+              <input type="text" id="name" required />
+              <label for="name"><i class="fas fa-tag"></i> Item Name</label>
+            </div>
+            <div class="input-group">
+              <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="accessories">Accessories</option>
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents</option>
+                <option value="clothing">Clothing</option>
+                <option value="books">Books</option>
+              </select>
+              <label for="category"><i class="fas fa-tags"></i> Category</label>
+            </div>
+            <div class="input-group full-width">
+              <textarea id="description" rows="3" required></textarea>
+              <label for="description"
+                ><i class="fas fa-align-left"></i> Description</label
+              >
+            </div>
+            <div class="input-group">
+              <input type="text" id="location" required />
+              <label for="location"
+                ><i class="fas fa-map-marker-alt"></i> Location</label
+              >
+            </div>
+            <div class="input-group">
+              <input type="date" id="date" required />
+              <label for="date"><i class="fas fa-calendar"></i> Date</label>
+            </div>
+            <div class="input-group">
+              <select id="status" required>
+                <option value="">Select Status</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+              </select>
+              <label for="status"
+                ><i class="fas fa-info-circle"></i> Status</label
+              >
+            </div>
+            <div class="input-group full-width">
+              <input type="url" id="image" />
+              <label for="image"
+                ><i class="fas fa-image"></i> Image URL (Optional)</label
+              >
+            </div>
+            <div class="input-group full-width">
+              <input type="email" id="contact" required />
+              <label for="contact"
+                ><i class="fas fa-envelope"></i> Contact Email</label
+              >
+            </div>
+          </div>
+          <button type="submit" class="btn-primary submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Report
+          </button>
+        </form>
+      </section>
+      <section id="contactSection" class="section">
+        <div class="form-hero">
+          <h2><i class="fas fa-headset"></i> Contact Support</h2>
+          <p>We're here to help you 24/7</p>
+        </div>
+        <form id="contactForm" class="modern-form">
+          <div class="input-group">
+            <input type="text" id="contactName" required />
+            <label for="contactName"
+              ><i class="fas fa-user"></i> Your Name</label
+            >
+          </div>
+          <div class="input-group">
+            <input type="email" id="contactEmail" required />
+            <label for="contactEmail"
+              ><i class="fas fa-envelope"></i> Your Email</label
+            >
+          </div>
+          <div class="input-group">
+            <textarea id="contactMessage" rows="5" required></textarea>
+            <label for="contactMessage"
+              ><i class="fas fa-comment"></i> Your Message</label
+            >
+          </div>
+          <button type="submit" class="btn-primary submit-btn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </section>
+    </main>
+    <div id="authModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="loginFormDiv">
+          <div class="modal-header">
+            <i class="fas fa-sign-in-alt"></i>
+            <h3>Welcome Back</h3>
+          </div>
+          <form id="loginForm" class="modal-form">
+            <div class="input-group">
+              <input type="email" id="loginEmail" required />
+              <label for="loginEmail"
+                ><i class="fas fa-envelope"></i> Email</label
+              >
+            </div>
+            <div class="input-group">
+              <input type="password" id="loginPassword" required />
+              <label for="loginPassword"
+                ><i class="fas fa-lock"></i> Password</label
+              >
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <i class="fas fa-arrow-right"></i> Login
+            </button>
+          </form>
+          <p class="modal-switch">
+            Don't have an account?
+            <a href="#" id="switchToSignup">Sign up here</a>
+          </p>
+        </div>
+        <div id="signupFormDiv" style="display: none">
+          <div class="modal-header">
+            <i class="fas fa-user-plus"></i>
+            <h3>Create Account</h3>
+          </div>
+          <form id="signupForm" class="modal-form">
+            <div class="input-group">
+              <input type="text" id="signupUsername" required />
+              <label for="signupUsername"
+                ><i class="fas fa-user"></i> Username</label
+              >
+            </div>
+            <div class="input-group">
+              <input type="email" id="signupEmail" required />
+              <label for="signupEmail"
+                ><i class="fas fa-envelope"></i> Email</label
+              >
+            </div>
+            <div class="input-group">
+              <input type="password" id="signupPassword" required />
+              <label for="signupPassword"
+                ><i class="fas fa-lock"></i> Password</label
+              >
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <i class="fas fa-user-plus"></i> Create Account
+            </button>
+          </form>
+          <p class="modal-switch">
+            Already have an account?
+            <a href="#" id="switchToLogin">Login here</a>
+          </p>
+          <button id="resetBtn" class="btn-secondary full-width">
+            <i class="fas fa-key"></i> Forgot Password?
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading Magic...</p>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
